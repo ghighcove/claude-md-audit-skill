@@ -1,53 +1,59 @@
 ---
 name: claude-md-audit
-description: This skill should be used when the user asks to "audit my CLAUDE.md", "optimize CLAUDE.md", "review my global instructions", "check CLAUDE.md best practices", "score my CLAUDE.md", or needs to evaluate and improve their global ~/.claude/CLAUDE.md against current community standards.
-version: 0.1.0
+description: This skill should be used when the user asks to "audit my CLAUDE.md", "optimize CLAUDE.md", "review my global instructions", "review my project instructions", "check CLAUDE.md best practices", "score my CLAUDE.md", "audit project CLAUDE.md", "audit global CLAUDE.md", or needs to evaluate and improve their project-level or global ~/.claude/CLAUDE.md against current community standards.
+version: 0.2.0
 ---
 
 # CLAUDE.md Audit & Optimization
 
-Audit the global `~/.claude/CLAUDE.md` file against current community best practices, score each section, and propose an optimized replacement.
+Audit a project-level or global `~/.claude/CLAUDE.md` file against community best practices, score each section, and propose an optimized replacement.
 
 ## When to Use
 
-- Periodic review of global CLAUDE.md quality
+- Periodic review of global or project CLAUDE.md quality
 - After the file has grown organically and may contain bloat
 - When Claude Code behavior drifts from expectations (possible instruction conflict)
 - When community best practices evolve
 
 ## Workflow
 
-### Phase 1: Read Current File
+### Phase 1: Ask Target & Read File
 
-Read `~/.claude/CLAUDE.md` and count total lines. Note the file's current structure and sections.
+Prompt the user:
 
-### Phase 2: Research Current Best Practices
+> Which CLAUDE.md should I audit?
+> 1. **Project-level** (`./CLAUDE.md` in the current working directory)
+> 2. **Global** (`~/.claude/CLAUDE.md`)
 
-Search the web for current CLAUDE.md best practices:
+Wait for the user's choice, then read the selected file. Count total lines and note the file's current structure and sections.
 
-- Search for "CLAUDE.md best practices 2026"
-- Search for "Claude Code global instructions optimization"
-- Search for "claude code CLAUDE.md tips"
+### Phase 2: Evaluate Using Built-In Knowledge
 
-Summarize the top 3-5 recommendations from community consensus.
-
-### Phase 3: Score Each Section
-
-For each section in the file, evaluate against the rubric in `references/audit-criteria.md`. Apply these tests to every line:
+Score the file using the rubric in `references/audit-criteria.md` combined with Claude's own knowledge of CLAUDE.md best practices. **Do not perform web searches.** Apply these tests to every line:
 
 1. **Removal test**: "Would removing this line cause Claude to make mistakes?"
 2. **Redundancy test**: "Does Claude already do this by default?"
 3. **Actionability test**: "Is this specific enough to change behavior?"
 4. **Conflict test**: "Does this contradict another instruction?"
 
-### Phase 4: Output Report
+After scoring, ask the user:
+
+> Would you like me to also search the web for the latest community best practices and re-evaluate?
+
+- **If yes** → Run these 3 web searches, incorporate findings, and rescore:
+  - "CLAUDE.md best practices 2026"
+  - "Claude Code global instructions optimization"
+  - "claude code CLAUDE.md tips"
+- **If no** → Proceed to the report with the existing evaluation.
+
+### Phase 3: Output Report
 
 Format the audit report:
 
 ```
 ## CLAUDE.md Audit Report
 
-**File:** ~/.claude/CLAUDE.md
+**File:** [path to audited file]
 **Lines:** X (target: <60)
 **Date:** YYYY-MM-DD
 
@@ -75,7 +81,7 @@ Format the audit report:
 [Full replacement text with inline comments explaining changes]
 ```
 
-### Phase 5: Apply Changes
+### Phase 4: Apply Changes
 
 After presenting the report, ask for user approval before applying. Use the Edit tool to replace the file contents. Show a before/after line count comparison.
 

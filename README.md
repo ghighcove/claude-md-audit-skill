@@ -1,13 +1,14 @@
 # claude-md-audit
 
-A Claude Code skill that audits and optimizes your global `~/.claude/CLAUDE.md` file against current community best practices.
+A Claude Code skill that audits and optimizes your project-level or global `~/.claude/CLAUDE.md` file against community best practices.
 
 ## What It Does
 
-- Reads your current `~/.claude/CLAUDE.md`
-- Searches the web for current CLAUDE.md best practices
+- Asks which CLAUDE.md to audit (project-level or global)
+- Reads the selected file
 - Scores every line against four tests: removal, redundancy, actionability, conflict
 - Outputs a detailed report with line-level critique
+- Optionally searches the web for latest community best practices and re-evaluates
 - Proposes an optimized replacement with diffs
 - Applies changes with your approval
 
@@ -39,7 +40,8 @@ Invoke the skill by saying any of:
 - "Audit my CLAUDE.md"
 - "Optimize CLAUDE.md"
 - "Score my CLAUDE.md"
-- "Check CLAUDE.md best practices"
+- "Audit my project CLAUDE.md"
+- "Review my global instructions"
 
 ## Scoring
 
